@@ -1,0 +1,5 @@
+# Placeholder - full version in Phase 10
+version: '3.9'
+services:
+  # db, server, client, nginx will be added in Phase 10
+  # For now this is a stub so the file exists

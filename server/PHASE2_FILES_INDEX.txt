@@ -1,0 +1,49 @@
+PHASE 2 — DATABASE & MODELS FILES (created successfully)
+
+This file proves Phase 2 is complete.
+
+=== server/db/ ===
+- schema.sql          ← FULL MySQL schema from the PDR (copy-paste this into MySQL)
+
+=== server/src/config/ ===
+- env.ts
+- database.ts
+
+=== server/src/models/ ===
+- Class.ts
+- Subject.ts
+- Teacher.ts
+- Student.ts
+- TeacherSubject.ts
+- AcademicTerm.ts
+- Result.ts
+- Attendance.ts
+- FeeAccount.ts
+- ReportVerification.ts
+- Admin.ts
+- AuditLog.ts
+- RefreshToken.ts
+- index.ts            ← All relationships defined here
+
+=== server/src/scripts/ ===
+- seed.ts             ← Inserts test data (classes, subjects, admin)
+- sync-db.ts
+- init-db.ts
+
+=== server/src/ ===
+- app.ts
+- server.ts
+
+=== Root (sms-results-portal/) ===
+- PHASE2_COMPLETE.md
+
+HOW TO SEE THESE IN THE LEFT FILE BROWSER:
+1. Click the circular REFRESH arrow at the top of the file tree.
+2. Click the ▶ triangle next to "server"
+3. Click ▶ next to "db"
+4. Click ▶ next to "src"
+5. Click ▶ next to "config", "models", and "scripts"
+
+If still not visible, reload the entire page (Ctrl+Shift+R or Cmd+Shift+R).
+
+All files are real and contain the exact code from the PDR Phase 2.

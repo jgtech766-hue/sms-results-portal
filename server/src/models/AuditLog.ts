@@ -1,0 +1,7 @@
+import { DataTypes, Model, Optional } from 'sequelize';
+import sequelize from '../config/database.js';
+interface AuditLogAttributes { id: number; actor_id?: number | null; actor_role?: 'admin' | 'teacher' | 'student' | 'parent' | null; action: string; target_table?: string | null; target_id?: number | null; details?: object | null; created_at?: Date; }
+interface AuditLogCreationAttributes extends Optional<AuditLogAttributes, 'id' | 'created_at' | 'actor_id' | 'actor_role' | 'target_table' | 'target_id' | 'details'> {}
+class AuditLog extends Model<AuditLogAttributes, AuditLogCreationAttributes> implements AuditLogAttributes { public id!: number; public actor_id!: number | null; public actor_role!: 'admin' | 'teacher' | 'student' | 'parent' | null; public action!: string; public target_table!: string | null; public target_id!: number | null; public details!: object | null; public readonly created_at!: Date; }
+AuditLog.init({ id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true }, actor_id: { type: DataTypes.INTEGER, allowNull: true }, actor_role: { type: DataTypes.ENUM('admin', 'teacher', 'student', 'parent'), allowNull: true }, action: { type: DataTypes.STRING(255), allowNull: false }, target_table: { type: DataTypes.STRING(100), allowNull: true }, target_id: { type: DataTypes.INTEGER, allowNull: true }, details: { type: DataTypes.JSON, allowNull: true }, created_at: { type: DataTypes.DATE, defaultValue: DataTypes.NOW } }, { sequelize, tableName: 'audit_logs', timestamps: false });
+export default AuditLog;
